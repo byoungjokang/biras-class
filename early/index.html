@@ -112,7 +112,12 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
 (function(){
   var $=function(id){return document.getElementById(id)}, DAY=864e5;
   // 주소 끝 #t=보낸시각(분 단위, 36진수). 없으면 이 기기에서 처음 연 때부터 24시간을 센다.
-  var m=/^#t=([0-9a-z]{4,7})$/.exec(location.hash), start=m?parseInt(m[1],36)*6e4:0;
+  var m=/^#t=([0-9a-z]{4,7})(?:\.((?:[0-9a-f]{4}){1,12}))?$/.exec(location.hash), start=m?parseInt(m[1],36)*6e4:0;
+  // 점 뒤는 손님 이름(글자당 16진수 4자리)
+  if(m&&m[2]){
+    var who=m[2].match(/.{4}/g).map(function(h){return String.fromCharCode(parseInt(h,16))}).join('');
+    $('title').firstChild.textContent=who+' 님,';
+  }
   var timer, valid=start>Date.UTC(2026,11,1)&&start<=Date.now()+3e5;
   if(!valid){
     start=Date.now();
