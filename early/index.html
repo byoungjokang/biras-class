@@ -43,6 +43,9 @@ section{margin-top:52px}
 ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:600;line-height:1.55}
 .pay{padding:24px 22px;background:var(--panel)}
+.pay+.pay{margin-top:12px}
+.pay h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.pay .how{margin-bottom:18px}
 .pay p{margin:0;font-size:16px;color:var(--sub)}
 .pay .no{margin:4px 0 18px;color:var(--text);font-size:25px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px;border:0;background:var(--red);color:#fff;font-family:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}
@@ -95,11 +98,17 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
   <section id="open">
     <h2>등록 방법</h2>
     <div class="pay">
+      <h3>계좌이체</h3>
       <p>국민은행, 예금주 강병조</p>
       <p class="no">035802-04-212506</p>
       <button class="btn" id="copy" type="button">계좌번호 복사하기</button>
     </div>
-    <p class="after">124만원을 입금하신 뒤, 안내 받으신 카톡방에 성함을 남겨주세요. 확인 후 수강 안내를 보내드립니다.</p>
+    <div class="pay">
+      <h3>카드, 간편결제</h3>
+      <p class="how">연락처를 적고 약관에 동의하신 뒤 ‘바로결제’를 누르시면 됩니다.</p>
+      <a class="btn" id="card" href="https://www.payapp.kr/L/z4rap9">카드로 124만원 결제하기</a>
+    </div>
+    <p class="after">입금이나 결제를 마치신 뒤, 안내 받으신 카톡방에 성함을 남겨주세요. 확인 후 수강 안내를 보내드립니다.</p>
   </section>
 
   <section id="shut" hidden>
