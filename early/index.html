@@ -33,6 +33,11 @@ section{margin-top:52px}
 .stub{margin:0 22px;padding:22px 4px 26px;border-top:2px dashed rgba(255,255,255,.6)}
 .stub p{margin:0;font-size:16px;font-weight:650}
 .clock{margin:4px 0 0!important;font-size:42px!important;font-weight:850!important;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stub{text-align:center}
+.watch{position:relative;width:236px;margin:14px auto 0}
+.watch svg{display:block;width:100%;height:auto}
+.watch .clock{position:absolute;left:0;right:0;top:57.5%;transform:translateY(-50%);margin:0!important;font-size:38px!important}
+.closed .hand{display:none}
 .closed .ticket{background:#3a3a3f}
 
 ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
@@ -65,7 +70,15 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
     </div>
     <div class="stub">
       <p id="until">안내 받으신 때부터</p>
-      <p class="clock" id="clock">24시간</p>
+      <div class="watch">
+        <svg viewBox="0 0 236 272" fill="none" stroke="#fff" aria-hidden="true">
+          <path d="M104 7h28M118 9v21M196 53l11-11M201 36l12 12" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="118" cy="154" r="112" stroke-width="5"/>
+          <circle cx="118" cy="154" r="98" stroke-width="8" stroke-dasharray="1.5 8.763" stroke-dashoffset=".75" opacity=".6"/>
+          <path class="hand" id="hand" d="M118 63V49" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <p class="clock" id="clock" role="timer">24:00:00</p>
+      </div>
     </div>
   </div>
 
@@ -98,15 +111,20 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)}, DAY=864e5;
-  // 주소 끝 #t=보낸시각(분 단위, 36진수). 없으면 시계 없이 "안내 받으신 때부터 24시간"만 보인다.
+  // 주소 끝 #t=보낸시각(분 단위, 36진수). 없으면 이 기기에서 처음 연 때부터 24시간을 센다.
   var m=/^#t=([0-9a-z]{4,7})$/.exec(location.hash), start=m?parseInt(m[1],36)*6e4:0;
   var timer, valid=start>Date.UTC(2026,11,1)&&start<=Date.now()+3e5;
-  if(valid){
+  if(!valid){
+    start=Date.now();
+    try{var k='early-first-open',v=+localStorage.getItem(k);if(v>0&&v<=start)start=v;else localStorage.setItem(k,start)}catch(e){}
+  }
+  {
     var end=start+DAY;
     $('until').textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit'}).format(end)+'까지';
     var tick=function(){
       var s=Math.ceil((end-Date.now())/1e3);
       if(s<=0){clearInterval(timer);close();return}
+      $('hand').setAttribute('transform','rotate('+(-s%60*6)+' 118 154)');
       var p=function(n){return String(n).padStart(2,'0')};
       $('clock').textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);
     };
