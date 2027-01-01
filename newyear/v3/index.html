@@ -45,7 +45,9 @@ h1{font-size:66px;line-height:1.1}
 
 .drop li{border-bottom:1px solid #10101026}
 .drop{margin-top:30px;border-top:2px solid #101010}
-.drop button{display:block;width:100%;padding:17px 0;border:0;background:none;color:inherit;font:700 22px/1.35 Paperlogy,sans-serif;letter-spacing:-.045em;text-align:left;cursor:pointer}
+.drop button{display:flex;align-items:center;gap:14px;width:100%;padding:17px 0;border:0;background:none;color:inherit;font:700 22px/1.35 Paperlogy,sans-serif;letter-spacing:-.045em;text-align:left;cursor:pointer}
+.drop button:before{content:"";flex:none;width:26px;height:26px;border:2px solid #101010;background:center/18px no-repeat}
+.drop [aria-pressed=true]:before{border-color:var(--red);background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M3 9.5l4 4 8-9'/%3E%3C/svg%3E")}
 .drop span{position:relative;display:inline-block;transition:opacity .3s}
 .drop span:after{content:"";position:absolute;left:-4%;right:-6%;top:50%;height:22px;margin-top:-11px;background:url(img/brush.webp) center/100% 100% no-repeat;transform:rotate(-1.2deg);clip-path:inset(0 100% 0 0);transition:clip-path .35s cubic-bezier(.6,0,.2,1)}
 .drop [aria-pressed=true] span{color:#10101080}.drop [aria-pressed=true] span:after{clip-path:inset(0)}
@@ -138,9 +140,9 @@ h3{margin:52px 0 0;font-size:25px;font-weight:900;letter-spacing:-.05em;line-hei
 <div class="nums"><div><b>17<small>년</small></b><span>교육 경력</span></div><div><b>1만<small>명</small></b><span>누적 수강생</span></div><div><b>50<small>강+</small></b><span>온라인 강의</span></div></div>
 
 <section class="paper">
-  <h2>작년에 두고 갈 것을<br>눌러서 지워보세요</h2>
+  <h2>이제 그만<br>없애고 싶은 것을<br>체크해보세요!</h2>
   <ul class="drop"><li><button type="button" aria-pressed="false"><span>남 눈치를 심하게 본다</span></button></li><li><button type="button" aria-pressed="false"><span>무기력해서 미래가 안 보인다</span></button></li><li><button type="button" aria-pressed="false"><span>연애가 어렵다</span></button></li><li><button type="button" aria-pressed="false"><span>두렵고 불안하다</span></button></li><li><button type="button" aria-pressed="false"><span>목소리와 말투가 콤플렉스다</span></button></li><li><button type="button" aria-pressed="false"><span>대화에 자신이 없다</span></button></li><li><button type="button" aria-pressed="false"><span>내 매력을 보여주지 못한다</span></button></li></ul>
-  <p class="left" aria-live="polite"><b id="n">0</b><span id="nt">아직 지운 것이 없습니다.</span></p>
+  <p class="left" aria-live="polite"><b id="n">0</b><span id="nt">해당되는 것을 눌러주세요.</span></p>
 </section>
 
 <section class="echo"><img  src="img/echo-red.webp" alt="붉은 배경 앞에서 고개를 든 옆모습 연출 이미지" width="1120" height="1400" loading="lazy">
@@ -211,7 +213,7 @@ h3{margin:52px 0 0;font-size:25px;font-weight:900;letter-spacing:-.05em;line-hei
   bs.forEach(function(b){b.onclick=function(){
     b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
     var n=document.querySelectorAll('.drop [aria-pressed=true]').length;
-    $('n').textContent=n;$('nt').textContent=n?'가지를 작년에 두고 가기로 했습니다.':'아직 지운 것이 없습니다.';
+    $('n').textContent=n;$('nt').textContent=n?'가지를 이제 그만 없애고 싶습니다.':'해당되는 것을 눌러주세요.';
   }});
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('bar').style.visibility=e[0].isIntersecting?'hidden':''}).observe($('offer'));
