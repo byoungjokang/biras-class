@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0e">
+<title>온라인 코스 얼리버드 | 비제이라이프스쿨</title>
+<meta property="og:title" content="온라인 코스 얼리버드 124만원">
+<meta property="og:description" content="안내 받으신 때부터 24시간 동안 적용됩니다.">
+<meta property="og:image" content="https://byoungjokang.github.io/biras-class/early/og.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#0c0c0e;--panel:#1b1b1f;--text:#f2f2f0;--sub:#b5b5b2;--line:#37373b;--red:#c9252f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.7}
+main{width:min(100% - 36px,480px);margin:auto;padding:44px 0 72px}
+h1{margin:0;font-size:30px;font-weight:850;line-height:1.3;letter-spacing:-.045em}
+.intro{margin:14px 0 30px;color:var(--sub);font-size:17px}
+h2{margin:0 0 14px;font-size:21px;font-weight:800;letter-spacing:-.035em}
+section{margin-top:52px}
+
+/* 수강권: 위는 가격, 절취선 아래는 남은 시간 */
+.ticket{background:var(--red);color:#fff;-webkit-mask:radial-gradient(circle 13px at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;--cut:296px}
+.face{height:296px;padding:28px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.face .name{margin:0;font-size:19px;font-weight:800;line-height:1.4;letter-spacing:-.03em}
+.face .name span{display:block;font-size:15px;font-weight:600}
+.was{margin:0;font-size:18px;font-weight:600}
+.now{margin:0;font-size:88px;font-weight:900;line-height:1;letter-spacing:-.06em;white-space:nowrap}
+.now span{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-left:5px}
+.save{margin:10px 0 0;font-size:16px;font-weight:700}
+.stub{margin:0 22px;padding:22px 4px 26px;border-top:2px dashed rgba(255,255,255,.6)}
+.stub p{margin:0;font-size:16px;font-weight:650}
+.clock{margin:4px 0 0!important;font-size:42px!important;font-weight:850!important;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.closed .ticket{background:#3a3a3f}
+
+ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:600;line-height:1.55}
+.pay{padding:24px 22px;background:var(--panel)}
+.pay p{margin:0;font-size:16px;color:var(--sub)}
+.pay .no{margin:4px 0 18px;color:var(--text);font-size:25px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px;border:0;background:var(--red);color:#fff;font-family:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}
+.btn:active{filter:brightness(.88)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.after{margin:18px 0 0;color:var(--sub);font-size:16.5px}
+.links{margin-top:44px;font-size:16px;color:var(--sub)}
+.links a{color:var(--text);text-underline-offset:4px}
+@media(max-width:350px){.now{font-size:74px}.clock{font-size:34px!important}.pay .no{font-size:21px}}
+</style>
+</head>
+<body>
+<main id="page">
+  <h1 id="title">온라인 코스,<br>24시간 안에 등록하시면<br>124만원입니다</h1>
+  <p class="intro" id="intro">수강신청서를 접수하신 분께만 드리는 혜택입니다.</p>
+
+  <div class="ticket">
+    <div class="face">
+      <p class="name">온라인 자신감 인큐베이팅 코스<span>평생 수강</span></p>
+      <div>
+        <p class="was" id="was">정가 <s>198만원</s></p>
+        <p class="now"><b id="price" style="font-weight:inherit">124</b><span>만원</span></p>
+        <p class="save" id="save">74만원 할인</p>
+      </div>
+    </div>
+    <div class="stub">
+      <p id="until">안내 받으신 때부터</p>
+      <p class="clock" id="clock">24시간</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>등록하시면 받는 것</h2>
+    <ul>
+      <li>온라인 강의 50강 이상, 평생 수강</li>
+      <li>200만원 상당 교안</li>
+      <li>비라스 VIP 단체 카톡방</li>
+      <li>미션과 피드백</li>
+    </ul>
+  </section>
+
+  <section id="open">
+    <h2>등록 방법</h2>
+    <div class="pay">
+      <p>국민은행, 예금주 강병조</p>
+      <p class="no">035802-04-212506</p>
+      <button class="btn" id="copy" type="button">계좌번호 복사하기</button>
+    </div>
+    <p class="after">124만원을 입금하신 뒤, 안내 받으신 카톡방에 성함을 남겨주세요. 확인 후 수강 안내를 보내드립니다.</p>
+  </section>
+
+  <section id="shut" hidden>
+    <a class="btn" href="https://lifeschool.crekit.io/onlinebj">정가로 온라인 코스 보기</a>
+  </section>
+
+  <p class="links">수강하지 않으시더라도 궁금한 점은 카톡으로 편하게 질문해 주세요.<br><a href="https://byoungjokang.github.io/biras-class/#enroll">전체 수강안내와 환불규정 보기</a></p>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)}, DAY=864e5;
+  // 주소 끝 #t=보낸시각(분 단위, 36진수). 없으면 시계 없이 "안내 받으신 때부터 24시간"만 보인다.
+  var m=/^#t=([0-9a-z]{4,7})$/.exec(location.hash), start=m?parseInt(m[1],36)*6e4:0;
+  var timer, valid=start>Date.UTC(2026,11,1)&&start<=Date.now()+3e5;
+  if(valid){
+    var end=start+DAY;
+    $('until').textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit'}).format(end)+'까지';
+    var tick=function(){
+      var s=Math.ceil((end-Date.now())/1e3);
+      if(s<=0){clearInterval(timer);close();return}
+      var p=function(n){return String(n).padStart(2,'0')};
+      $('clock').textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);
+    };
+    timer=setInterval(tick,1000);tick();
+  }
+  function close(){
+    $('page').classList.add('closed');
+    $('title').textContent='얼리버드 기간이 끝났습니다';
+    $('intro').textContent='지금은 정가로 등록하실 수 있습니다.';
+    $('was').textContent='정가';$('price').textContent='198';$('save').hidden=true;
+    $('clock').textContent='마감';$('open').hidden=true;$('shut').hidden=false;
+  }
+  window.addEventListener('hashchange',function(){location.reload()});
+  $('copy').onclick=function(){
+    var b=this,t='035802-04-212506';
+    function ok(){b.textContent='복사했습니다';setTimeout(function(){b.textContent='계좌번호 복사하기'},2000)}
+    function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();r?ok():b.textContent='위 번호를 길게 눌러 복사해 주세요'}
+    navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old();
+  };
+})();
+</script>
+</body>
+</html>
