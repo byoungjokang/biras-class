@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="robots" content="noindex">
+<title>새해 3일 얼리버드 | 비제이라이프스쿨</title>
+<meta property="og:title" content="새해 3일만, 온라인 코스 124만원">
+<meta property="og:description" content="1월 4일 밤 12시에 198만원으로 돌아갑니다.">
+<meta property="og:image" content="https://byoungjokang.github.io/biras-class/newyear/og.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@800&display=swap">
+<style>
+:root{--bg:#0c0c0e;--panel:#1b1b1f;--text:#f2f2f0;--sub:#b5b5b2;--line:#37373b;--red:#c9252f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.7}
+main{width:min(100% - 36px,480px);margin:auto;padding:44px 0 72px}
+h1{margin:0;font-size:30px;font-weight:850;line-height:1.3;letter-spacing:-.045em}
+.intro{margin:14px 0 30px;color:var(--sub);font-size:17px}
+h2{margin:0 0 14px;font-size:21px;font-weight:800;letter-spacing:-.035em}
+section{margin-top:52px}
+
+.time{display:flex;align-items:center;gap:9px;margin:0;font-size:17px;font-weight:650}
+.time svg{width:21px;height:21px;flex:none}
+#open .time{margin-bottom:14px}
+
+ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:600;line-height:1.55}
+.pay{padding:24px 22px;background:var(--panel)}
+.pay+.pay{margin-top:12px}
+.pay h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.pay .inst{margin-bottom:12px}
+.pay .inst b{display:block;color:var(--text);font-size:17px;line-height:1.5}
+.pay .how{margin-bottom:18px}
+.pay p{margin:0;font-size:16px;color:var(--sub)}
+.pay .no{margin:4px 0 18px;color:var(--text);font-size:25px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px;border:0;background:var(--red);color:#fff;font-family:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}
+.btn:active{filter:brightness(.88)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.after{margin:18px 0 0;color:var(--sub);font-size:16.5px}
+.links{margin-top:44px;font-size:16px;color:var(--sub)}
+.links a{color:var(--text);text-underline-offset:4px}
+@media(max-width:350px){.price>b{font-size:74px}.clock{font-size:24px}.pay .no{font-size:21px}}
+
+/* 새해 달력 세 장: 지난 날은 지워지고 오늘만 빨간 장 */
+h1{font-size:46px;font-weight:900;line-height:1.15;letter-spacing:-.06em}
+.clock{margin-left:auto;font-size:27px;font-weight:800;line-height:1.2;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.time span{white-space:nowrap}
+.days{display:grid;list-style:none;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;border:0}
+.days li{position:relative;padding:20px 0 14px;border:0;background:#f4f3ef;color:#141416;text-align:center;font-size:16px;font-weight:700;line-height:1.3}
+.days li:before{content:"";position:absolute;left:22%;right:22%;top:9px;height:7px;background:radial-gradient(circle at 3.5px 50%,var(--bg) 3.5px,#0000 4px) left/7px 7px no-repeat,radial-gradient(circle at 3.5px 50%,var(--bg) 3.5px,#0000 4px) right/7px 7px no-repeat}
+.days b{display:block;font-size:72px;font-weight:900;line-height:1.08;letter-spacing:-.06em}
+.days .today{background:var(--red);color:#fff}
+.days .past{background:#2a2a2e;color:#85858a}
+.days .past:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#0000 calc(50% - 1.5px),#85858a calc(50% - 1.5px),#85858a calc(50% + 1.5px),#0000 calc(50% + 1.5px))}
+.price{margin:34px 0 0}
+.price p{margin:0;font-size:18px;font-weight:600;color:var(--sub)}
+.price>b{font-size:92px;font-weight:900;line-height:1.05;letter-spacing:-.06em;color:var(--text)}
+.price>b+span{margin-left:5px;font-size:28px;font-weight:800;color:var(--text)}
+.price .time{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--text);font-size:17px}
+.plain{margin:0;font-size:19px;font-weight:650;line-height:1.75;letter-spacing:-.02em}
+@media(max-width:350px){h1{font-size:40px}.clock{font-size:22px}.days b{font-size:60px}}
+
+/* 상세페이지 */
+html{scroll-behavior:smooth}
+body{padding-bottom:84px}
+main{width:100%;max-width:560px;padding:0;overflow:hidden}
+main>section{margin:0;padding:76px 22px 0}
+h1,.h{font-family:Hahmlet,'Nanum Myeongjo',serif;font-weight:800;letter-spacing:-.055em;word-break:keep-all}
+.h{margin:0;font-size:33px;line-height:1.38}
+.txt{margin:20px 0 0;font-size:17.5px;line-height:1.85;color:#cfcfcb}
+.sub{margin:0 0 14px;font-size:20px;font-weight:800;letter-spacing:-.035em}
+img{display:block;width:100%;height:auto}
+main>.hero{position:relative;padding:0}
+.hero img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:60% 30%}
+.hero:after{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:4/5;background:linear-gradient(#0c0c0e00 42%,#0c0c0ecc 76%,#0c0c0e 99%)}
+.hero .cap{position:relative;z-index:1;margin-top:-150px;padding:0 22px}
+.hero h1{font-size:54px;line-height:1.16}
+.hero .intro{margin:18px 0 24px;color:#e2e2de;font-size:18px}
+.pains li{padding:17px 0;font-size:19px;font-weight:650;letter-spacing:-.02em}
+.pains{margin-top:26px}
+.two{display:grid;grid-template-columns:1fr 1.75fr;gap:10px;align-items:end;margin:30px 0 0}
+figure{margin:0}
+.two img{aspect-ratio:4/5;object-fit:cover}
+.two figure:first-child img{filter:grayscale(1)}
+figcaption{margin-top:8px;font-size:15px;color:var(--sub)}
+.tried{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:32px}
+.tried figure:first-child{grid-column:1/-1}
+.tried img{aspect-ratio:1;object-fit:cover}.tried figure:first-child img{aspect-ratio:3/2}
+.red{margin-top:76px!important;padding:64px 22px!important;background:var(--red);color:#fff}
+.red .txt{color:#fff}
+.bleed{margin:30px -22px 0}
+details{border-bottom:1px solid var(--line)}
+.fold{margin-top:30px;border-top:1px solid var(--line)}
+summary{position:relative;padding:19px 40px 19px 0;list-style:none;cursor:pointer;font-size:18.5px;font-weight:750;line-height:1.45;letter-spacing:-.03em}
+summary::-webkit-details-marker{display:none}
+summary span{display:block;margin-top:3px;color:var(--sub);font-size:15.5px;font-weight:500;letter-spacing:-.01em}
+summary:before,summary:after{content:"";position:absolute;right:4px;top:50%;width:16px;height:2px;background:#fff}
+summary:after{transform:rotate(90deg);transition:transform .2s}
+details[open] summary:after{transform:none}
+details ul{border:0;padding-bottom:18px}
+details li{padding:6px 0;border:0;font-size:16.5px;font-weight:500;color:#d6d6d2}
+details p{margin:0;padding-bottom:20px;font-size:16.5px;color:#d6d6d2}
+.who{margin-top:26px}
+.rev{display:flex;gap:10px;margin:28px -22px 0;padding:0 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:22px}
+.rev a{flex:0 0 86%;scroll-snap-align:start}
+.hint{margin:12px 0 0;font-size:15px;color:var(--sub)}
+.offer .days{margin-top:28px}
+.gets,#open,#shut{margin-top:48px}
+.end{padding-bottom:30px!important}
+.end .links{margin-top:34px}
+.bar{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:11px 18px calc(11px + env(safe-area-inset-bottom));background:#141417;border-top:1px solid var(--line)}
+.bar div{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:524px;margin:auto}
+.bar p{margin:0;font-size:14.5px;line-height:1.35;color:#d6d6d2}
+.bar p strong{display:block;color:#fff;font-size:20px;font-weight:850;letter-spacing:-.04em}
+.bar .clock{margin:0;font-size:14.5px;font-weight:650;letter-spacing:0}
+.bar .btn{width:auto;min-height:50px;padding:0 24px;font-size:17px;white-space:nowrap}
+@media(max-width:350px){.hero h1{font-size:46px}.h{font-size:29px}.bar .btn{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary:after{transition:none}}
+</style>
+</head>
+<body>
+<main id="page">
+<section class="hero">
+  <img src="img/p1.webp" alt="비제이라이프스쿨 대표 병조쌤" width="1100" height="1466">
+  <div class="cap">
+    <h1 id="title">눈치 보는 건<br>작년까지만</h1>
+    <p class="intro" id="intro">비라스 온라인 코스, 새해 3일만 124만원.<br>1월 4일 밤 12시에 198만원으로 돌아갑니다.</p>
+    <a class="btn" href="#offer">새해 가격 보기</a>
+  </div>
+</section>
+
+<section>
+  <h2 class="h">올해도 이렇게<br>지나갈까 봐 걱정이라면</h2>
+  <ul class="pains"><li>남 눈치를 심하게 본다</li><li>무기력에 빠져 미래가 안 보인다</li><li>연애가 어렵다</li><li>두려움, 불안, 열등감이 심하다</li><li>목소리와 말투에 컴플렉스가 있다</li><li>대화를 자신감 있게 하지 못한다</li><li>내 매력을 보여주지 못한다</li></ul>
+  <p class="txt">17년 동안 1만 명을 가르치며 가장 많이 만난 분들입니다. 그리고 저도 그중 한 명이었습니다.</p>
+</section>
+
+<section>
+  <h2 class="h">저는 밑바닥에서<br>시작했습니다</h2>
+  <div class="two">
+    <figure><img src="img/past.webp" alt="병조쌤의 학창 시절 사진" width="200" height="200" loading="lazy"><figcaption>찐따 시절</figcaption></figure>
+    <figure><img src="img/now.webp" alt="병조쌤의 현재 모습" width="756" height="759" loading="lazy"><figcaption>현재</figcaption></figure>
+  </div>
+  <p class="txt">겁 많고 소심했습니다. 열등감이 심했고, 무시당해도 당하고만 있었습니다. 좋아하는 사람에게 다가갈 용기도 없었습니다.</p>
+  <p class="txt">뻔한 자기계발 책과 강의로는 바뀌지 않았습니다. 그래서 될 때까지 직접 해봤습니다.</p>
+  <div class="tried">
+    <figure><img src="img/room.webp" alt="대학 시절 살던 자취방" width="900" height="675" loading="lazy"><figcaption>대학 시절 자취방</figcaption></figure>
+    <figure><img src="img/script.webp" alt="메모로 가득한 연기 대본" width="700" height="933" loading="lazy"><figcaption>대본 공부</figcaption></figure>
+    <figure><img src="img/hundred.webp" alt="같은 문장을 반복해서 쓴 공책" width="700" height="933" loading="lazy"><figcaption>100번 쓰기</figcaption></figure>
+  </div>
+</section>
+
+<section class="red">
+  <h2 class="h">17년 동안<br>3억 넘게 쓰면서<br>안 되는 방법을 걸러냈습니다</h2>
+  <p class="txt">연기과 입시 4수와 서울예대 졸업, 설득과 NLP와 커뮤니케이션 강의, 현장에서 사람을 만나며 치른 수업료까지. 그 시행착오를 강의 하나에 압축했습니다.</p>
+</section>
+
+<section>
+  <h2 class="h">표현력과 대화스킬,<br>50강 넘게 담았습니다</h2>
+  <div class="bleed"><img src="img/itc.webp" alt="온라인 코스 2-3강 진정성 편 강의 장면" width="739" height="415" loading="lazy"></div>
+  <p class="hint">실제 강의 화면, 2-3강 ‘진정성’</p>
+  <div class="fold"><details><summary>표현의 시작, 자유로워지기<span>타인의 시선을 벗고, 배우의 화술을 익힙니다</span></summary><ul><li>할 말이 없을 때 어떻게 해야 할까?</li><li>타인의 시선에서 자유로워지는 법</li><li>부정성 해체하기, 인생을 바꿔준 ‘이것’</li><li>할 말 다하고도 사랑받는 법</li><li>매력이란?</li><li>배우의 화술</li><li>화술테크닉: 평음, 깍두기, 장단음, 어감</li></ul></details><details><summary>매력적인 특질 9가지<span>매력은 타고나는 게 아니라 만들어집니다</span></summary><ul><li>강철멘탈</li><li>자신감</li><li>진정성</li><li>사랑스러움</li><li>현존</li><li>유머러스함</li><li>카리스마</li><li>지성</li><li>여유로움</li></ul></details><details><summary>인생대화스킬 1, 관계의 본질<span>왜 대화가 어려운지, 근본부터 풉니다</span></summary><ul><li>사랑하는 법</li><li>사회성과 개성</li><li>남의 비위를 맞추기 싫으세요?</li><li>유혹의 원리, 거절당하는 진짜 이유</li><li>찐관계 만드는 미친스킬</li><li>할 말 끊이지 않게 하는 질문술</li><li>나를 좋아하게 만드는 칭찬스킬</li></ul></details><details><summary>인생대화스킬 2, 실전<span>접근부터 관계로 이어가기까지</span></summary><ul><li>어프로치: 접근법</li><li>거절에 대한 처세술</li><li>번호를 받고 나서</li><li>연락 기술</li><li>데이트: 애프터 처세술</li></ul></details><details><summary>멘탈 관리와 지속 업데이트<span>끝이 아니라, 계속 쌓입니다</span></summary><ul><li>인생스킬: 깨진 멘탈 복구하는 방법</li><li>노하우 영상과 비밀 칼럼 지속 연재</li></ul></details></div>
+</section>
+
+<section>
+  <h2 class="h">가르치는 사람,<br>병조쌤</h2>
+  <div class="bleed"><img src="img/gangnam.webp" alt="강남 비라스에서 수업하는 병조쌤" width="900" height="456" loading="lazy"></div>
+  <ul class="who"><li>비제이라이프스쿨 대표, 교육 경력 17년</li><li>누적 수강생 1만 명</li><li>서울예술대학교 연기과 졸업</li><li>〈나답게 말하는 기술〉 외 저서 4권</li><li>국제 공인 NLP Practitioner</li><li>유튜브 ‘병조쌤’ 운영</li></ul>
+</section>
+
+<section>
+  <h2 class="h">제 말보다<br>후기를 보세요</h2>
+  <p class="txt">네이버 카페에 쌓인 수강후기가 2000개를 넘었습니다. (2025년 12월 20일 기준)</p>
+  <div class="rev">
+    <a href="img/r1.webp" target="_blank" rel="noopener"><img src="img/r1.webp" alt="수강생 카톡 후기 모음 1, 눌러서 크게 보기" width="1800" height="1800" loading="lazy"></a>
+    <a href="img/r2.webp" target="_blank" rel="noopener"><img src="img/r2.webp" alt="수강생 카톡 후기 모음 2, 눌러서 크게 보기" width="1800" height="1800" loading="lazy"></a>
+    <a href="img/r3.webp" target="_blank" rel="noopener"><img src="img/r3.webp" alt="수강생 카톡 후기 모음 3, 눌러서 크게 보기" width="1800" height="1800" loading="lazy"></a>
+  </div>
+  <p class="hint">옆으로 넘기고, 누르면 크게 볼 수 있습니다.</p>
+</section>
+
+<section>
+  <h2 class="h">이런 분은<br>신청하지 마세요</h2>
+  <ul class="pains"><li>의심만 많고, 본인이 옳다고만 생각하는 분</li><li>노력 없이 결과만 얻고 싶은 분</li><li>바꾸고 싶은 마음이 간절하지 않은 분</li></ul>
+  <p class="txt">등록하시라고 조르지 않겠습니다.<br>올해는 정말 바꿔보고 싶은 분만 오세요.</p>
+</section>
+
+<section class="offer" id="offer">
+  <h2 class="h" id="offerTitle">새해 3일만 엽니다</h2>
+  <ol class="days" aria-label="행사 기간 1월 2일부터 4일까지">
+    <li><b>2</b>토요일</li>
+    <li><b>3</b>일요일</li>
+    <li><b>4</b>월요일</li>
+  </ol>
+  <div class="price">
+    <p id="was">온라인 자신감 인큐베이팅 코스<br>정가 <s>198만원</s></p>
+    <b id="price">124</b><span>만원</span>
+    <p class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>남은 시간</span><b class="clock">24:00:00</b></p>
+  </div>
+
+  
+  <div class="gets">
+    <h3 class="sub">등록하시면 받는 것</h3>
+    <ul>
+      <li>온라인 강의 50강 이상, 평생 수강</li>
+      <li>200만원 상당 교안</li>
+      <li>비라스 VIP 단체 카톡방</li>
+      <li>미션과 피드백</li>
+    </ul>
+  </div>
+
+  
+  <div id="open">
+    <h3 class="sub">등록 방법</h3>
+    <p class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>남은 시간</span><b class="clock">24:00:00</b></p>
+    <div class="pay">
+      <h3>계좌이체</h3>
+      <p>국민은행, 예금주 강병조</p>
+      <p class="no">035802-04-212506</p>
+      <button class="btn" id="copy" type="button">계좌번호 복사하기</button>
+    </div>
+    <div class="pay">
+      <h3>카드, 간편결제</h3>
+      <p class="inst"><b>최대 12개월 할부,<br>12개월이면 월 10만 3천원대</b>무이자 개월 수는 카드사마다 다릅니다.</p>
+      <p class="how">연락처를 적고 약관에 동의하신 뒤 ‘바로결제’를 누르시면 됩니다.</p>
+      <a class="btn" id="card" href="https://www.payapp.kr/L/z4ravC">카드로 124만원 결제하기</a>
+    </div>
+    <p class="after">계좌이체로 입금하신 분은 비라스와 대화하시던 카톡에 성함을 남겨주세요. 카드로 결제하신 분은 적어주신 연락처로 안내드립니다.</p>
+  </div>
+
+  
+  <div id="shut" hidden><a class="btn" href="https://lifeschool.crekit.io/onlinebj">정가로 온라인 코스 보기</a></div>
+</section>
+
+<section class="end">
+  <h2 class="h">자주 묻는 질문</h2>
+  <div class="fold">
+    <details><summary>언제까지 볼 수 있나요?</summary><p>한 번 등록하시면 기간 제한 없이 평생 수강하실 수 있습니다.</p></details>
+    <details><summary>등록하면 어떻게 시작하나요?</summary><p>확인 후 수강 안내를 보내드립니다. 안내에 따라 비라스 네이버 카페에서 VIP 등업을 받으시면 강의를 보실 수 있습니다.</p></details>
+    <details><summary>할부가 되나요?</summary><p>카드로 최대 12개월까지 됩니다. 무이자 개월 수는 카드사마다 다릅니다.</p></details>
+    <details><summary>4일이 지나면 정말 가격이 오르나요?</summary><p>네. 1월 4일 밤 12시에 198만원으로 돌아갑니다.</p></details>
+  </div>
+  <p class="links"><a href="https://byoungjokang.github.io/biras-class/#enroll">전체 수강안내와 환불규정 보기</a></p>
+</section>
+</main>
+<div class="bar" id="bar"><div><p><strong>124만원</strong><span class="clock"></span> 남음</p><a class="btn" href="#offer">등록하기</a></div></div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  // 행사 종료: 2027년 1월 4일 밤 12시(한국 시간). 모든 분에게 같은 시각.
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('bar').style.visibility=e[0].isIntersecting?'hidden':''}).observe($('offer'));
+  var end=Date.parse('2027-01-05T00:00:00+09:00'),days=document.querySelectorAll('.days li'),timer;
+  function show(v){document.querySelectorAll('.clock').forEach(function(e){e.textContent=v})}
+  function tick(){
+    var now=Date.now(),s=Math.ceil((end-now)/1e3),p=function(n){return String(n).padStart(2,'0')};
+    days.forEach(function(d,i){
+      var from=end-(3-i)*864e5;
+      d.className=now>=from+864e5?'past':now>=from?'today':'';
+    });
+    if(s<=0){clearInterval(timer);close();return}
+    var d=Math.floor(s/86400);
+    show((d?d+'일 ':'')+p(Math.floor(s%86400/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60));
+  }
+  timer=setInterval(tick,1000);tick();
+  function close(){
+    $('intro').textContent='새해 얼리버드가 끝났습니다. 지금은 정가로 등록하실 수 있습니다.';
+    $('offerTitle').textContent='새해 얼리버드가 끝났습니다';
+    $('was').innerHTML='온라인 자신감 인큐베이팅 코스<br>정가';$('price').textContent='198';
+    $('bar').hidden=true;
+    show('마감');$('open').hidden=true;$('shut').hidden=false;
+  }
+  $('copy').onclick=function(){
+    var b=this,t='035802-04-212506';
+    function ok(){b.textContent='복사했습니다';setTimeout(function(){b.textContent='계좌번호 복사하기'},2000)}
+    function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();r?ok():b.textContent='위 번호를 길게 눌러 복사해 주세요'}
+    navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old();
+  };
+})();
+</script>
+</body>
+</html>
