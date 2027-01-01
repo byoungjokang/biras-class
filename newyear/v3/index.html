@@ -26,7 +26,7 @@ ul{list-style:none;margin:0;padding:0}
 .cut{position:relative;display:inline-block;white-space:nowrap}
 .cut:after{content:"";position:absolute;left:-5%;right:-7%;top:50%;height:.4em;margin-top:-.15em;background:url(img/brush.webp) center/100% 100% no-repeat;transform:rotate(-2.5deg)}
 
-.hero{display:flex;flex-direction:column;justify-content:flex-end;height:760px;height:clamp(600px,100svh,800px);padding:0 22px calc(100px + env(safe-area-inset-bottom))}
+.hero{display:flex;flex-direction:column;justify-content:flex-end;height:760px;height:clamp(600px,100svh,800px);padding:0 22px calc(120px + env(safe-area-inset-bottom))}
 .hero>video{position:absolute;inset:0;width:100%;height:78%;object-fit:cover;object-position:66% 50%}
 .hero:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#08080899,#08080800 18%,#08080800 38%,#080808e6 66%,#080808 78%)}
 .hero>*:not(video){position:relative;z-index:2}
@@ -115,7 +115,7 @@ h3{margin:52px 0 0;font-size:25px;font-weight:900;letter-spacing:-.05em;line-hei
 .pay h3{margin:0 0 6px;font-size:20px}.pay p{margin:0;color:#55544f;font-size:16.5px}
 .pay .no{padding:0;margin:4px 0 18px;color:#101010;font-size:27px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
 .pay .inst b{display:block;color:#101010;font-size:18px;line-height:1.5;font-weight:700}.pay .how{margin:12px 0 18px}
-.home{max-width:480px;margin:28px auto 0;padding:0 22px calc(120px + env(safe-area-inset-bottom))}
+.home{max-width:480px;margin:28px auto 0;padding:0 22px calc(140px + env(safe-area-inset-bottom))}
 #open .then{margin:34px 0 0;font-size:21px}.apply p{margin-bottom:18px!important}
 #copy{background:#101010}.after{font-size:16.5px;color:#55544f}#shut{margin-top:28px}
 
@@ -124,6 +124,7 @@ h3{margin:52px 0 0;font-size:25px;font-weight:900;letter-spacing:-.05em;line-hei
 .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#080808;border-top:1px solid #333}
 .bar div{display:flex;align-items:center;justify-content:space-between;max-width:564px;margin:auto}
 .bar p{margin:0;font-size:15px;line-height:1.35}.bar b{display:block;font-size:22px;font-weight:900;letter-spacing:-.05em}
+.bar .off{display:block;color:#c9c8c4;white-space:nowrap}.bar .off s{text-decoration-thickness:1.5px}.bar b i{font-style:normal;font-weight:600;color:var(--red)}
 .bar .btn{width:auto;min-height:50px;font-size:17px}
 @media(max-width:350px){h1{font-size:56px}h2{font-size:34px}.offer h2{font-size:45px}.now b{font-size:106px}.cost strong{font-size:96px}.cost h2{font-size:27px}.days b{font-size:62px}.pay .no{font-size:23px}.drop button{font-size:20px}.scraps{height:420px}.time .clock{font-size:22px}}
 @media(min-width:600px){h1{font-size:88px}.scraps{height:700px}.scraps figure:nth-child(2){top:300px}.scraps figure:nth-child(3){top:370px}}
@@ -215,7 +216,7 @@ h3{margin:52px 0 0;font-size:25px;font-weight:900;letter-spacing:-.05em;line-hei
 <div class="group"><img  src="img/group.webp" alt="강남 비라스 스튜디오에 모인 수강생 단체 사진" width="1396" height="922" loading="lazy"></div>
 <p class="home"><a class="btn" id="home" href="https://kangbyoungjo.co.kr" target="_blank" rel="noopener">비라스 정식 홈페이지</a></p></section>
 </main>
-<div class="bar" id="bar"><div><p><b>124만원</b><span class="clock"></span> 남음</p><a class="btn" href="#offer">등록하기</a></div></div>
+<div class="bar" id="bar"><div><p><span class="off"><s>198만원</s> (37% 할인)</span><b><i aria-hidden="true">→</i> 124만원</b><span class="clock"></span> 남음</p><a class="btn" href="#offer">등록하기</a></div></div>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
