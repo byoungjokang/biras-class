@@ -32,12 +32,11 @@ section{margin-top:52px}
 .save{margin:10px 0 0;font-size:16px;font-weight:700}
 .stub{margin:0 22px;padding:22px 4px 26px;border-top:2px dashed rgba(255,255,255,.6)}
 .stub p{margin:0;font-size:16px;font-weight:650}
-.clock{margin:4px 0 0!important;font-size:42px!important;font-weight:850!important;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stub{text-align:center}
-.watch{position:relative;width:236px;margin:14px auto 0}
-.watch svg{display:block;width:100%;height:auto}
-.watch .clock{position:absolute;left:0;right:0;top:57.5%;transform:translateY(-50%);margin:0!important;font-size:38px!important}
-.closed .hand{display:none}
+.clock{margin-left:auto;font-size:27px;font-weight:800;line-height:1.2;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.time{display:flex;align-items:center;gap:9px;margin:0;font-size:17px;font-weight:650}
+.time svg{width:21px;height:21px;flex:none}
+.stub .until{margin-top:6px;font-size:15px;font-weight:600}
+#open .time{margin-bottom:14px}
 .closed .ticket{background:#3a3a3f}
 
 ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
@@ -56,7 +55,7 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
 .after{margin:18px 0 0;color:var(--sub);font-size:16.5px}
 .links{margin-top:44px;font-size:16px;color:var(--sub)}
 .links a{color:var(--text);text-underline-offset:4px}
-@media(max-width:350px){.now{font-size:74px}.clock{font-size:34px!important}.pay .no{font-size:21px}}
+@media(max-width:350px){.now{font-size:74px}.clock{font-size:24px}.pay .no{font-size:21px}}
 </style>
 </head>
 <body>
@@ -74,16 +73,8 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
       </div>
     </div>
     <div class="stub">
-      <p id="until">안내 받으신 때부터</p>
-      <div class="watch">
-        <svg viewBox="0 0 236 272" fill="none" stroke="#fff" aria-hidden="true">
-          <path d="M104 7h28M118 9v21M196 53l11-11M201 36l12 12" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="118" cy="154" r="112" stroke-width="5"/>
-          <circle cx="118" cy="154" r="98" stroke-width="8" stroke-dasharray="1.5 8.763" stroke-dashoffset=".75" opacity=".6"/>
-          <path class="hand" id="hand" d="M118 63V49" stroke-width="8" stroke-linecap="round"/>
-        </svg>
-        <p class="clock" id="clock" role="timer">24:00:00</p>
-      </div>
+      <p class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>남은 시간</span><b class="clock">24:00:00</b></p>
+      <p class="until" id="until">안내 받으신 때부터 24시간</p>
     </div>
   </div>
 
@@ -99,6 +90,7 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
 
   <section id="open">
     <h2>등록 방법</h2>
+    <p class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>남은 시간</span><b class="clock">24:00:00</b></p>
     <div class="pay">
       <h3>계좌이체</h3>
       <p>국민은행, 예금주 강병조</p>
@@ -130,6 +122,7 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
     var who=m[2].match(/.{4}/g).map(function(h){return String.fromCharCode(parseInt(h,16))}).join('');
     $('title').firstChild.textContent=who+' 님,';
   }
+  function show(v){document.querySelectorAll('.clock').forEach(function(e){e.textContent=v})}
   var timer, valid=start>Date.UTC(2026,11,1)&&start<=Date.now()+3e5;
   if(!valid){
     start=Date.now();
@@ -141,9 +134,8 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
     var tick=function(){
       var s=Math.ceil((end-Date.now())/1e3);
       if(s<=0){clearInterval(timer);close();return}
-      $('hand').setAttribute('transform','rotate('+(-s%60*6)+' 118 154)');
       var p=function(n){return String(n).padStart(2,'0')};
-      $('clock').textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);
+      show(p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60));
     };
     timer=setInterval(tick,1000);tick();
   }
@@ -152,7 +144,7 @@ li{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight
     $('title').textContent='얼리버드 기간이 끝났습니다';
     $('intro').textContent='지금은 정가로 등록하실 수 있습니다.';
     $('was').textContent='정가';$('price').textContent='198';$('save').hidden=true;
-    $('clock').textContent='마감';$('open').hidden=true;$('shut').hidden=false;
+    show('마감');$('open').hidden=true;$('shut').hidden=false;
   }
   window.addEventListener('hashchange',function(){location.reload()});
   $('copy').onclick=function(){
