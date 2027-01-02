@@ -110,6 +110,7 @@ label{display:block;font-weight:750;margin:.85rem 0 .45rem}input:not([type=check
 <p class="kicker" id="resultName"></p>
 <div class="row"><h2 id="resultHeading">가상 독후감 <span class="red">10편</span></h2><button class="ghost" id="save"><i data-icon="save"></i>기획안 저장</button></div>
 <p id="method" class="sub"></p>
+<button id="alternate" class="plain red" hidden></button>
 <p id="problem"></p>
 <details id="bookInfo"><summary>해결 방법과 분석 근거 보기</summary><div class="overview" id="overview"></div></details>
 <p class="sub disclaimer">내부 기획용으로 상상한 글이에요. 구매 후기로 인용하지 마세요.</p>
@@ -650,7 +651,7 @@ function lseClean(s, min) {
     !/[“”"‘’]/.test(s.replace(/“[^”]*”|‘[^’]*’|"[^"]*"/g, ''))
 }
 
-const lsePain = /막히|막혀|막힐|막막|어렵|어려|힘들|힘든|힘듭|막힌|고민|답답|난감|걱정|불안|부담|혼란|헷갈|두렵|긴장|떨리|속상|두려|실패|실수|반복|지치|포기|모르|몰라|모릅|자꾸|자주|매번|번번이|때마다|는데도|해도|없[는어다습을]|(?:^| )(?:안|못) |지 (?:못|않)|부족|적자|적어지|늦|미루|잊|틀리|놓치|잃어|다투|끊[기겨긴길깁]|쌓|넘치|새[어나]|흩어|뒤섞|무너|복잡|오래 걸|기다리다|제자리|그대로|왜 |어떻게 |어디서부터/
+const lsePain = /너무 (?:강|약|진|연|쓰|묽|무겁|느리|빠르|크|작|길|짧)|막히|막혀|막힐|막막|어렵|어려|힘들|힘든|힘듭|막힌|고민|답답|난감|걱정|불안|부담|혼란|헷갈|두렵|긴장|떨리|속상|두려|실패|실수|반복|지치|포기|모르|몰라|모릅|자꾸|자주|매번|번번이|때마다|는데도|해도|없[는어다습을]|(?:^| )(?:안|못) |지 (?:못|않)|부족|적자|적어지|늦|미루|잊|틀리|놓치|잃어|다투|끊[기겨긴길깁]|쌓|넘치|새[어나]|흩어|뒤섞|무너|복잡|오래 걸|기다리다|제자리|그대로|왜 |어떻게 |어디서부터/
 const lseConcept = /(?:하는|되는|는|할|을|는지) (?:법|순서|방법|이유|기준|원리|연습|구조|과정|단계|요령|차이|기술|공식|전략|질문|습관|원칙|패턴|장치)|핵심은|차이는|기준은|중요한 건|중요한 것은|(?:왜|언제|어디|어떤|어떻게|무엇|어느|무슨|얼마나).+[?？]$/
 const lseProblemLabel = /^(?:고민|문제(?:점| 상황)?|상황|어려움|질문|Q|before|기존|(?:변화|실천|적용|개선|읽기) 전|전)$/i
 const lseLabels = '고민|문제(?:점| 상황)?|상황|어려움|질문|Q|before|기존|(?:변화|실천|적용|개선|읽기) [전후]|해결(?:책|법| 방법)?|방법|실천(?:법| 방법)?|전략|대안|행동|답변|팁|TIP|A|after|개선'
@@ -889,7 +890,9 @@ function appliedLines(i,pain,quote){
  const marks=[
    [/고정비|생활비|지출|통장|식비|잔액/,'통장에 찍힌 숫자를 전부 써도 되는 돈으로 보고 있었구나.','이번 달엔 내가 쓸 수 있는 돈이 얼마인지부터 따로 적어 두고 싶다.'],
    [/정리|나[누눠]|분류|나눈|구분|구별|쪼개|가르기/,'한 덩어리로 놓고 보니까 막막했던 거구나.','이번엔 작게 나눈 것부터 하나씩 살펴보고 싶다.'],
-   [/상대|친구|아이에게|아이와|팀원|고객|대화|소개팅|동료/,'나는 대답까지 혼자 정해 놓고 말을 꺼내는 편이다.','이번에는 상대가 뭐라고 할지 미리 정해 놓지 말고 한 박자 기다려 보려고 한다.'],
+   [/대화|소개팅|말문|답장|되물|말을 건|(?:상대|친구|아이|팀원|고객|동료).{0,15}(?:묻|물어|얘기|말해|대답|질문|고르게)/,'나는 대답까지 혼자 정해 놓고 말을 꺼내는 편이다.','이번에는 상대가 뭐라고 할지 미리 정해 놓지 말고 한 박자 기다려 보려고 한다.'],
+   [/엑셀|스프레드시트|열 제목|셀 주소/,'나는 표 전체를 한꺼번에 고치려다 원래 값이 뭐였는지 놓치곤 한다.','원본 옆에 복사본을 만들고 한 줄에 먼저 적용해서 값이 맞는지 볼 생각이다.'],
+   [/쓴맛|원두|드립 커피/,'커피 맛이 마음에 안 들면 원두부터 바꿀 생각을 한다.','다음 잔은 같은 원두로 내려 보고 어느 쪽이 내 입에 맞는지 비교해 보고 싶다.'],
    [/표시|동그라미|밑줄|색을|붙이기|체크|책갈피/,'그때 가서 다시 찾으려면 매번 처음부터 훑게 된다.','표시 하나가 있으면 적어도 다시 시작할 자리는 보이겠지.'],
    [/적기|쓰기|써 |기록|메모|작성|목록|일기|남기기/,'나는 자꾸 기억에만 맡기고, 나중에 그때 생각이 뭐였는지 다시 짐작한다.','다음번엔 실제로 적어 둔 걸 꺼내 놓고 비교해 보고 싶다.'],
    [/발표|말속도|스피치|발음|연설|낭독/,'다음 말을 생각하느라 숨 돌릴 틈을 내가 먼저 없애고 있었다.','한 번은 내 목소리를 녹음해서 어디서 급해지는지 들어 보고 싶다.'],
@@ -911,18 +914,18 @@ function appliedLines(i,pain,quote){
  ][i]
 }
 function localClean(value){return value.replace(/\s+/g,' ').trim()}
-export function localPlan(text){
+export function localPlan(text,templatesOnly=false){
  const sections=rlpPassages(text)
  const matches=topicFrames.map(row=>[row,sections.find(p=>p.text.includes(row[0]))]).filter(([,p])=>p)
  const pairs=localEvidence(text)
- if(!pairs.length&&matches.length!==10)throw Error('고민과 해결 방법을 함께 찾지 못했어요. 어떤 일에서 막혔고 무엇을 해 보면 되는지 함께 나오는 문단을 넣어 주세요.')
+ if(!pairs.length&&(templatesOnly||matches.length!==10))throw Error('고민과 해결 방법을 함께 찾지 못했어요. 어떤 일에서 막혔고 무엇을 해 보면 되는지 함께 나오는 문단을 넣어 주세요.')
  const readers=[]
  function add(meta,quote,source,lines){
    const [angle,pattern,persona,voice]=meta
    readers.push({angle,pattern,persona,voice,quote,source,lines,question:readingAngles[angle-1][1]})
  }
  // Topic examples are a set so a common expression in another book cannot trigger an unrelated scenario.
- const named=matches.length===10
+ const named=!templatesOnly&&matches.length===10
  if(named)for(const [row,p] of matches)add(row.slice(1,5),row[0],p.source,row[5])
  else for(const [i,role] of localRoles.entries()){
    const {pain,quote,source}=pairs[i%pairs.length]
@@ -932,7 +935,8 @@ export function localPlan(text){
    audience:named?'다짐을 써도 결정하는 순간에 자꾸 망설이는 사람':'이런 상황에서 막히는 사람',
    problem:named?'잘될 거라고 다짐하면서도 막상 기회가 오면 먼저 겁이 나서 거절한다.':pairs[0].pain,
    approach:named?'결정 직전에 저절로 떠오르는 말을 찾고, 그 말이 다음 선택을 어떻게 바꾸는지 살핀다.':pairs[0].quote,
-   mode:named?'주제별로 미리 쓴 가상 독후감 · 원문 10곳 일치':'기기에서 만든 템플릿 초안 · 근거 '+pairs.length+'곳',readers
+   mode:named?'주제별로 미리 쓴 가상 독후감 · 원문 10곳 일치':'기기에서 만든 템플릿 초안 · 근거 '+pairs.length+'곳',readers,
+   hasAlternative:matches.length===10&&pairs.length>0
  }
 }
 
@@ -1376,6 +1380,20 @@ async function runBook(){
     const answer=localPlan(text)
     notice('')
     drawResearch(answer,title,kind,text.length)
+    if(answer.hasAlternative){
+      const auto=localPlan(text,true)
+      let templates=false
+      const switchDrafts=()=>{
+        $('alternate').hidden=false
+        $('alternate').textContent=templates?'미리 쓴 예시 10편 보기':'이 원문으로 자동 조합한 10편 보기'
+        $('alternate').onclick=()=>{
+          templates=!templates
+          drawResearch(templates?auto:answer,title,kind,text.length)
+          switchDrafts()
+        }
+      }
+      switchDrafts()
+    }
   }catch(error){
     if(signal.aborted)notice('읽기를 중단했어요.')
     else{
@@ -1389,6 +1407,8 @@ function drawResearch(answer,title,kind,size){
  const label=(demo?'미리 작성한 예시 · ':kind==='url'?'판매글 기준 · ':kind==='pdf'?'PDF 기준 · ':'원고 기준 · ')+title
  const origin=demo?'사용법을 보여 주기 위해 미리 쓴 예시':answer.mode
  $('method').textContent=origin
+ $('alternate').hidden=true
+ $('alternate').onclick=null
  $('problem').textContent=answer.problem
  $('bookInfo').open=false
  report=answer.readers
